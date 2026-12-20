@@ -38,7 +38,6 @@ export default function Contact() {
   return (
     <section id="contact" className="mt-12 px-6 py-20 md:py-24">
       <div className="max-w-6xl mx-auto grid gap-12 md:grid-cols-2 md:items-center">
-        {/* Intro */}
         <motion.div
           className="flex flex-col gap-5"
           initial={{ opacity: 0, y: 16 }}
@@ -81,7 +80,6 @@ export default function Contact() {
           <p className="text-sm text-[#5e6c84] dark:text-slate-400">Usually replies within 24h</p>
         </motion.div>
 
-        {/* Form card */}
         <motion.div
           className="rounded-2xl border border-[#e6e8f2] dark:border-slate-700 bg-white dark:bg-slate-900 p-6 md:p-8 shadow-[0_20px_50px_-20px_rgba(96,112,255,0.45)] dark:shadow-[0_20px_50px_-24px_rgba(96,112,255,0.35)]"
           initial={{ opacity: 0, y: 16 }}
