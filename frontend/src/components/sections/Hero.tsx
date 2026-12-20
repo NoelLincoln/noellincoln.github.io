@@ -1,16 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import AnimatedButton from "@/components/ui/animated-button";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import { heroFacts } from "@/data/heroFacts";
 
-// Client-only WebGL layer. `ssr: false` is legal here because this module is a
+// Client-only WebGL scene. `ssr: false` is legal here because this module is a
 // Client Component; the canvas never renders on the server (no `window` there).
-const HeroBackground = dynamic(() => import("@/components/three/HeroBackground"), {
-  ssr: false,
-});
+const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
 
 const socials = [
   { label: "Twitter", href: "https://twitter.com/Noel_Lincoln", icon: "/social/twitter.svg" },
@@ -25,16 +24,24 @@ const socials = [
 
 export default function Hero() {
   const displayed = useTypingAnimation("Hi, I'm Noel.\nGlad to see you!", 65);
-  // Only mount the WebGL layer on ≥md screens — keeps it off mobile entirely
-  // (the chunk isn't even requested), matching the desktop-only Lottie.
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  // Mount the 3D scene only once the browser is idle, so the headline and
+  // buttons paint first (and phones don't fetch three.js during load).
+  const [showScene, setShowScene] = useState(false);
+  useEffect(() => {
+    const show = () => setShowScene(true);
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(show, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(show, 1200);
+    return () => clearTimeout(id);
+  }, []);
 
   const lines = displayed.split("\n");
 
   return (
     <section className="relative min-h-[580px] mt-14 flex items-center rounded-bl-[100px] bg-[#ddd0d0] dark:bg-[#141720] overflow-hidden">
-      {isDesktop && <HeroBackground />}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-8 py-16 flex items-center justify-between gap-8">
+      <div className="relative max-w-7xl mx-auto w-full px-8 py-16 flex flex-col lg:flex-row items-center justify-between gap-8">
         {/* Text */}
         <motion.div
           className="flex flex-col gap-4 max-w-xl"
@@ -94,25 +101,18 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Lottie — desktop only */}
-        <div className="hidden md:block flex-shrink-0">
-          <LottieHero />
+        {/* Interactive scene; fixed height reserves its space so nothing shifts when it loads */}
+        <div className="w-full max-w-[560px] lg:flex-1">
+          <div className="h-[470px] sm:h-[540px] lg:h-[600px]">{showScene && <HeroScene />}</div>
+          <ul className="sr-only" aria-label="Highlights">
+            {heroFacts.map((f) => (
+              <li key={f.title}>
+                {f.title}: {f.text}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
-  );
-}
-
-function LottieHero() {
-  return (
-    // @ts-expect-error lottie-player is a web component
-    <lottie-player
-      src="https://lottie.host/5d685b3f-3839-48ca-adcf-6ac119e46c89/hLClBwVVzG.json"
-      background="transparent"
-      speed="1"
-      class="w-130 h-130"
-      autoplay
-      loop
-    />
   );
 }
