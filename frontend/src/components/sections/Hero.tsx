@@ -5,23 +5,13 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import AnimatedButton from "@/components/ui/animated-button";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import { socials } from "@/data/socials";
 
 // Client-only WebGL layer. `ssr: false` is legal here because this module is a
 // Client Component; the canvas never renders on the server (no `window` there).
 const HeroBackground = dynamic(() => import("@/components/three/HeroBackground"), {
   ssr: false,
 });
-
-const socials = [
-  { label: "Twitter", href: "https://twitter.com/Noel_Lincoln", icon: "/social/twitter.svg" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/noel-bryant/",
-    icon: "/social/linkedin.svg",
-  },
-  { label: "Medium", href: "https://medium.com/@noelsobryant", icon: "/social/medium.svg" },
-  { label: "GitHub", href: "https://github.com/NoelLincoln", icon: "/social/github.svg" },
-];
 
 export default function Hero() {
   const displayed = useTypingAnimation("Hi, I'm Noel.\nGlad to see you!", 65);
