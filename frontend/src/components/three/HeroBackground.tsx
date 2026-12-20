@@ -125,8 +125,19 @@ export default function HeroBackground() {
   const pointer = useRef({ x: 0, y: 0 });
   // Null until checked on the client; false disables the canvas entirely.
   const [webglOk, setWebglOk] = useState<boolean | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
 
-  const animate = !prefersReducedMotion;
+  // Stop the render loop once the hero scrolls out of view (saves GPU/battery).
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [webglOk]);
+
+  const animate = !prefersReducedMotion && inView;
   const isDark = resolvedTheme === "dark";
   // Deeper, larger, more opaque in light mode (the warm-grey bg washes out
   // thin points); softer and lighter in dark mode so it never overpowers text.
@@ -164,6 +175,7 @@ export default function HeroBackground() {
 
   return (
     <div
+      ref={wrapperRef}
       aria-hidden
       className="absolute inset-y-0 right-0 w-[60%] pointer-events-none"
       style={{ maskImage: maskFade, WebkitMaskImage: maskFade }}
