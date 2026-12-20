@@ -54,7 +54,7 @@ export default function Hero() {
 
           <p className="text-base md:text-lg text-[#344563] dark:text-[#94a3b8] leading-relaxed">
             Full-stack engineer with{" "}
-            <strong className="text-[#172b4d] dark:text-[#e2e8f0]">5+ years</strong> shipping
+            <strong className="text-[#172b4d] dark:text-[#e2e8f0]">5+ years</strong>&nbsp;shipping
             production software across healthcare, IoT, and SaaS — from React &amp; Next.js
             frontends to Rails &amp; Node backends. I champion{" "}
             <strong className="text-[#172b4d] dark:text-[#e2e8f0]">TDD</strong>, clean architecture,
