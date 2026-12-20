@@ -157,7 +157,7 @@ export default function About() {
           </div>
 
           <AnimatedButton
-            href="https://drive.google.com/file/d/1BpU8dTX44TQNiuD_cbhI-KtjGAPiA52w/view?usp=sharing"
+            href="https://drive.google.com/file/d/1ZqzmeCW9X-Bfga06BqI8JPfoDQkj3EGC/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             variant="outline"
